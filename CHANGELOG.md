@@ -9,6 +9,7 @@ Compatibility promise: the public API is additive-only. Anything `public` is dep
 ### Added
 - `AnyJSONDocument.null`, a public value for an explicit JSON `null`.
 - `illicit` and `illicit/violent` on `ModerationsResult.Moderation.Categories` and `CategoryScores` (optional: `nil` for older moderation models or `null`), with the matching `CodingKeys` cases. `category_applied_input_types` is not modeled yet ([#489](https://github.com/MacPaw/OpenAI/issues/489)).
+- `ChatResult.extraFields` and `ChatStreamResult.extraFields` expose unmodeled top-level response properties, such as provider timings. `extraField(_:as:)` decodes one as a chosen type. The extra properties are omitted when re-encoding the response.
 
 ### Fixed
 - `AnyJSONDocument` now encodes decoded JSON `null` as `null` and `Decimal` values as JSON numbers, preserving decoded tool schemas when they are sent back to the API.
