@@ -29,6 +29,6 @@ final class ExtraFieldsRegressionTests: XCTestCase {
         XCTAssertNil(try JSONDecoder().decode(ChatStreamResult.self, from: JSONEncoder().encode(stream)).extraFields)
 
         let extras = try XCTUnwrap(chat.extraFields)
-        XCTAssertEqual(try JSONDecoder().decode(JSONObject.self, from: JSONEncoder().encode(extras)), extras)
+        XCTAssertEqual(try JSONDecoder().decode([String: AnyJSONDocument].self, from: JSONEncoder().encode(extras)), extras)
     }
 }

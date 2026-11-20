@@ -1728,8 +1728,8 @@ if let timings = try result.extraField("timings", as: Timings.self) {
     print(timings.predicted_per_second)
 }
 
-// Inspect or save the wrapped JSON values directly.
-let additionalProperties: JSONObject? = result.extraFields
+// Keep the wrapped JSON values, for example to save them with JSONEncoder.
+let additionalProperties: [String: AnyJSONDocument]? = result.extraFields
 ```
 
 The typed accessor uses a `JSONDecoder` with default strategies. It returns `nil` for an absent key and throws if the value cannot be decoded as the requested type. For a nullable value, request an optional type (for example `Int?.self`): an explicit JSON `null` returns `.some(nil)`, while an absent key returns `nil`.
@@ -1747,7 +1747,7 @@ Only top-level properties are collected. Unknown fields inside `choices`, messag
 
 #### Saving responses
 
-`extraFields` is decoded from a response but is omitted when encoding `ChatResult` or `ChatStreamResult`. A JSON encode/decode round trip therefore does **not** preserve these properties. Save the `JSONObject` dictionary separately using `JSONEncoder` and restore it using `JSONDecoder`. Keep the restored dictionary alongside the decoded response, or save the original response JSON if it is available to your application.
+`extraFields` is decoded from a response but is omitted when encoding `ChatResult` or `ChatStreamResult`. A JSON encode/decode round trip therefore does **not** preserve these properties. Save the `[String: AnyJSONDocument]` dictionary separately using `JSONEncoder` and restore it using `JSONDecoder`. Keep the restored dictionary alongside the decoded response, or save the original response JSON if it is available to your application.
 
 ## Example Project
 

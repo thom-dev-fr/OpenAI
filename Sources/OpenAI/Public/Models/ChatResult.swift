@@ -53,11 +53,11 @@ public struct ChatResult: Codable, Equatable, Sendable {
 
     /// Additional top-level response properties not represented by this type, keyed by their JSON names.
     ///
-    /// Read a property with ``extraField(_:as:)``, or inspect ``AnyJSONDocument/value`` directly.
+    /// Read a property with ``extraField(_:as:)``.
     /// The dictionary is `nil` when there are no additional properties.
     ///
     /// - Note: These properties are only decoded. Encoding a `ChatResult` omits them.
-    public let extraFields: JSONObject?
+    public let extraFields: [String: AnyJSONDocument]?
 
     /// Decodes an additional response property as the requested type.
     ///
