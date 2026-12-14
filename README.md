@@ -71,6 +71,7 @@ This repository contains Swift community-maintained implementation over [OpenAI]
         - [Handle missing keys in responses](#handle-missing-keys-in-responses)
         - [Handle missing values in responses](#handle-missing-values-in-responses)
         - [What if a provider returns additional fields?](#what-if-a-provider-returns-additional-fields)
+        - [Saving responses](#saving-responses)
 - [Example Project](#example-project)
 - [Contribution Guidelines](#contribution-guidelines)
 - [Links](#links)
